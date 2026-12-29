@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automação Pós-Venda — Shopee</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Automação Pós-Venda</h1>
+        <p class="subtitle">Shopee Open Platform (v2) — pronto para expandir para Mercado Livre e TikTok Shop</p>
+      </div>
+      <div id="mode-badge" class="badge">Carregando...</div>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Conexão Shopee</h2>
+        <div class="actions">
+          <button id="btn-connect" class="btn primary">Conectar Loja Shopee</button>
+          <button id="btn-run" class="btn secondary">Verificar Pedidos Agora</button>
+        </div>
+      </div>
+      <div id="shopee-status" class="status-grid">Carregando status...</div>
+      <div id="run-feedback" class="feedback hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>Nova Regra de Mensagem</h2>
+      <form id="rule-form">
+        <div class="form-row">
+          <label>
+            Nome da Regra
+            <input type="text" name="name" placeholder="Ex.: Instruções Fonte 12V" required />
+          </label>
+          <label>
+            SKU ou ID do Produto (use <code>*</code> para padrão)
+            <input type="text" name="match_sku" value="*" placeholder="Ex.: FONTE-12V ou *" required />
+          </label>
+          <label>
+            Gatilho (Status do Pedido)
+            <select name="trigger_status">
+              <option value="READY_TO_SHIP">READY_TO_SHIP (Pago / Pronto para envio)</option>
+              <option value="PROCESSED">PROCESSED (Processado)</option>
+              <option value="SHIPPED">SHIPPED (Enviado)</option>
+              <option value="COMPLETED">COMPLETED (Concluído)</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Mensagem (variáveis: <code>{comprador}</code>, <code>{pedido}</code>, <code>{sku}</code>, <code>{produto}</code>)
+          <textarea name="message_template" rows="4" required placeholder="Olá {comprador}! Obrigado pela compra do {produto} (pedido {pedido}). Seguem as instruções de uso..."></textarea>
+        </label>
+
+        <label>
+          Imagem de Instrução (opcional — PNG/JPG)
+          <input type="file" name="attachment" accept="image/png,image/jpeg,image/webp" />
+        </label>
+
+        <button type="submit" class="btn primary">Salvar Regra</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Regras Cadastradas</h2>
+      <div id="rules-list">Carregando regras...</div>
+    </section>
+
+    <section class="card">
+      <h2>Histórico de Envios</h2>
+      <div id="logs-list">Carregando histórico...</div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Ambiente virtual Python
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Segredos e configurações locais (NUNCA subir para o GitHub)
+.env
+.env.local
+
+# Banco de dados local e logs
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Arquivos anexados localmente
+uploads/
+
+# IDEs e Sistema Operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
